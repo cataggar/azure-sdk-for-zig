@@ -2,8 +2,8 @@
 //!     azure:codegen/tcgc#compile(string, string) -> result<string, string>
 //!
 //! When this Zig binary is wrapped into a component (via
-//! `wabt component embed` + `wabt component new`) and then composed
-//! with `tcgc.wasm` (via `wabt component compose`), the component
+//! `zabt component embed` + `zabt component new`) and then composed
+//! with `tcgc.wasm` (via `zabt component compose`), the component
 //! model linker resolves this import to TCGC's exported function.
 //!
 //! ## Canonical ABI lowering
@@ -42,7 +42,7 @@ pub const Error = error{
 
 // ── Imported core-wasm function ──────────────────────────────────
 //
-// `wabt component embed -w cli` reads the `component-type` custom
+// `zabt component embed -w cli` reads the `component-type` custom
 // section it appends (derived from `wit/world.wit`) to lift this
 // core import into the typed component import
 // `azure:codegen/tcgc#compile`.

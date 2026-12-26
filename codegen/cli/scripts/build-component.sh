@@ -3,16 +3,16 @@
 # build-component.sh — assemble the composed codegen-cli component.
 #
 # Steps:
-#   1. `wabt component embed` — attach the component-type custom
+#   1. `zabt component embed` — attach the component-type custom
 #      section derived from wit/world.wit to the wasm32-wasi Zig
 #      binary produced by `zig build`.
-#   2. `wabt component new --adapt …` — wrap into a component,
+#   2. `zabt component new --adapt …` — wrap into a component,
 #      lifting `_start` to `wasi:cli/run.run` via the preview1
 #      adapter. Uses the upstream wasmtime adapter at
-#      `wasi_snapshot_preview1.command.wasm` until cataggar/wabt#208
+#      `wasi_snapshot_preview1.command.wasm` until wazig-dev/zabt#208
 #      is fixed (the built-in adapter is missing fd_pread,
 #      path_readlink, poll_oneoff).
-#   3. `wabt component compose` — link our `azure:codegen/tcgc`
+#   3. `zabt component compose` — link our `azure:codegen/tcgc`
 #      import to tcgc.wasm's matching export.
 #
 # Final output: `zig-out/bin/codegen-cli.composed.wasm` — a single
@@ -24,13 +24,13 @@ set -euo pipefail
 CLI_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$(cd "$CLI_DIR/../.." && pwd)"
 
-WABT="${WABT:-$REPO_ROOT/../wabt/zig-out/bin/wabt}"
+ZABT="${ZABT:-$REPO_ROOT/../zabt/zig-out/bin/zabt}"
 ADAPTER="${PREVIEW1_ADAPTER:-/tmp/wasi_snapshot_preview1.command.wasm}"
 TCGC_WASM="${TCGC_WASM:-$CLI_DIR/../tcgc-component/tcgc-nohttp.wasm}"
 
-if [[ ! -x "$WABT" ]]; then
-    echo "error: wabt not found at $WABT" >&2
-    echo "  build it with: (cd $REPO_ROOT/../wabt && zig build)" >&2
+if [[ ! -x "$ZABT" ]]; then
+    echo "error: zabt not found at $ZABT" >&2
+    echo "  build it with: (cd $REPO_ROOT/../zabt && zig build)" >&2
     exit 1
 fi
 
@@ -50,11 +50,11 @@ if [[ ! -f "$CORE" ]]; then
     exit 1
 fi
 
-echo "→ wabt component embed (-w cli) → $EMBED"
-"$WABT" component embed -w cli "$CLI_DIR/wit/" "$CORE" -o "$EMBED"
+echo "→ zabt component embed (-w cli) → $EMBED"
+"$ZABT" component embed -w cli "$CLI_DIR/wit/" "$CORE" -o "$EMBED"
 
-echo "→ wabt component new (--adapt preview1) → $COMP"
-"$WABT" component new "$EMBED" --adapt "wasi_snapshot_preview1=$ADAPTER" -o "$COMP"
+echo "→ zabt component new (--adapt preview1) → $COMP"
+"$ZABT" component new "$EMBED" --adapt "wasi_snapshot_preview1=$ADAPTER" -o "$COMP"
 
 if [[ ! -f "$TCGC_WASM" ]]; then
     echo "warning: $TCGC_WASM not found — stopping after \`component new\`."
@@ -63,7 +63,7 @@ if [[ ! -f "$TCGC_WASM" ]]; then
     exit 0
 fi
 
-echo "→ wabt component compose (link tcgc.wasm, align wasi to 0.2.6) → $OUT"
-"$WABT" component compose "$COMP" -d "$TCGC_WASM" --align-wasi=0.2.6 -o "$OUT"
+echo "→ zabt component compose (link tcgc.wasm, align wasi to 0.2.6) → $OUT"
+"$ZABT" component compose "$COMP" -d "$TCGC_WASM" --align-wasi=0.2.6 -o "$OUT"
 
 echo "✓ $OUT  ($(stat -c %s "$OUT") bytes)"

@@ -3,13 +3,13 @@
 // Imports listed here are the wasi-* surface the cli source code
 // actually touches (filesystem for output, stdio for diagnostics).
 // The provider (`tcgc.wasm`) imports a wider surface (terminal-*,
-// random, wasi:http); after cataggar/wabt#216 those are
+// random, wasi:http); after wazig-dev/zabt#216 those are
 // transparently bubbled up to the wrapping component's outer
-// imports by `wabt component compose`, so we don't need to
+// imports by `zabt component compose`, so we don't need to
 // declare them here.
 //
 // Versions are pinned at 0.2.6 to match what wasmtime 44 supports.
-// `wabt component compose --align-wasi=0.2.6` rewrites
+// `zabt component compose --align-wasi=0.2.6` rewrites
 // `tcgc.wasm`'s 0.2.10 references down to 0.2.6 at compose time.
 
 package azure:codegen-cli@0.1.0;

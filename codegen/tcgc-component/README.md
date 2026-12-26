@@ -38,10 +38,8 @@ npm test
 
 ## Inspect the resulting component
 
-[`wabt`](https://github.com/cataggar/wabt) at
-`/home/azureuser/wabt` (a Zig-packaged WABT) provides `wasm2wat` for
-manual inspection:
+Use [`zabt`](https://github.com/wazig-dev/zabt) for manual inspection:
 
 ```bash
-wasm2wat tcgc.wasm | head
+zabt component objdump tcgc.wasm | head
 ```
