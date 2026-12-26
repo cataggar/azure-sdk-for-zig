@@ -10,7 +10,7 @@
 //! The composition is produced by `codegen/cli/build.sh` from
 //!
 //!     codegen-cli.wasm  (this binary, compiled to wasm32-wasi and
-//!                        wrapped into a component via wabt)
+//!                        wrapped into a component via zabt)
 //!     tcgc.wasm         (codegen/tcgc-component output)
 //!
 //! Architecture summary:

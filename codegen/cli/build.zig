@@ -320,14 +320,14 @@ pub fn build(b: *std.Build) void {
 
     // ── Componentization step ────────────────────────────────────
     //
-    // Drives wabt + wac to produce the composed component:
-    //   1. wabt component embed -w cli wit/ codegen-cli.wasm
-    //   2. wabt component new --adapt …upstream preview1 adapter…
-    //   3. wabt component compose codegen-cli.comp.wasm -d tcgc.wasm
+    // Drives zabt + wac to produce the composed component:
+    //   1. zabt component embed -w cli wit/ codegen-cli.wasm
+    //   2. zabt component new --adapt …upstream preview1 adapter…
+    //   3. zabt component compose codegen-cli.comp.wasm -d tcgc.wasm
     //
     // Implemented as a shell script to keep build.zig short and so
     // it can be run standalone for debugging.
-    const component_step = b.step("component", "Build the composed component (wabt embed + new + compose)");
+    const component_step = b.step("component", "Build the composed component (zabt embed + new + compose)");
     const sh = b.addSystemCommand(&.{ "bash", "scripts/build-component.sh" });
     sh.step.dependOn(b.getInstallStep());
     component_step.dependOn(&sh.step);
